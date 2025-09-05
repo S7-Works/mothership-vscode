@@ -1,0 +1,152 @@
+{
+  "name": "mothership-vscode",
+  "displayName": "Mothership",
+  "description": "The nurturing place to dev and launch your project.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:mothership-environments"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mothership-view-container",
+          "title": "Mothership",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mothership-view-container": [
+        {
+          "id": "mothership-environments",
+          "name": "Environments"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mothership.refresh",
+        "title": "Refresh",
+        "icon": {
+          "light": "images/refresh.svg",
+          "dark": "images/refresh.svg"
+        }
+      },
+      "command": "mothership.connect",
+        "title": "Connect to Environment"
+      },
+      {
+        "command": "mothership.sync",
+        "title": "Sync Files"
+      },
+      {
+        "command": "mothership.stop",
+        "title": "Stop Environment"
+      },
+      {
+        "command": "mothership.reset",
+        "title": "Reset Environment"
+      },
+      {
+        "command": "mothership.destroy",
+        "title": "Destroy Environment"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "mothership.refresh",
+          "when": "view == mothership-environments",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mothership.connect",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.sync",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.stop",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.reset",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.destroy",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        }
+      ],
+      {
+        "command": "mothership.stop",
+        "title": "Stop Environment"
+      },
+      {
+        "command": "mothership.reset",
+        "title": "Reset Environment"
+      },
+      {
+        "command": "mothership.destroy",
+        "title": "Destroy Environment"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "mothership.refresh",
+          "when": "view == mothership-environments",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mothership.connect",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.stop",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.reset",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        },
+        {
+          "command": "mothership.destroy",
+          "when": "view == mothership-environments",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.88.0",
+    "typescript": "^5.3.3"
+  }
+}
